@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Memo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eaf2f8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 800px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            color: #154360;
+        }
+
+        input {
+            padding: 8px;
+            margin: 8px;
+            width: 100px;
+        }
+
+        button {
+            background: #2874a6;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #154360;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+        }
+
+        th {
+            background: #2874a6;
+            color: white;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        .summary {
+            background: #d6eaf8;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>STUDENT MARKS MEMO</h1>
+
+    <h3>Student Name: Jiya</h3>
+    <h3>Roll Number: 550</h3>
+
+    <h3>Enter Subject Marks</h3>
+
+    <div id="inputs"></div>
+
+    <br>
+
+    <button onclick="calculateResult()">
+        Calculate Result
+    </button>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+const subjects = [
+    "Telugu",
+    "English",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Computer Science"
+];
+
+// Create input fields
+subjects.forEach((subject, index) => {
+
+    document.getElementById("inputs").innerHTML += `
+        <label>${subject}:</label>
+        <input type="number" id="mark${index}"
+        min="0" max="100" placeholder="Marks">
+        <br>
+    `;
+
+});
+
+// Grade calculation
+function getGrade(marks) {
+
+    if (marks >= 91) return "O";
+    else if (marks >= 81) return "A+";
+    else if (marks >= 71) return "A";
+    else if (marks >= 61) return "B";
+    else if (marks >= 51) return "C";
+    else if (marks >= 41) return "D";
+    else if (marks >= 31) return "E";
+    else return "Fail";
+
+}
+
+// Calculate result
+function calculateResult() {
+
+    let total = 0;
+    let failed = false;
+
+    let output = `
+        <h2>STUDENT RESULT</h2>
+
+        <table>
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Result</th>
+        </tr>
+    `;
+
+    for (let i = 0; i < 6; i++) {
+
+        let input = document.getElementById("mark" + i);
+
+        if (input.value === "" ||
+            Number(input.value) < 0 ||
+            Number(input.value) > 100) {
+
+            alert("Please enter marks between 0 and 100 for all subjects.");
+            input.focus();
+            return;
+        }
+
+        let marks = Number(input.value);
+
+        let grade = getGrade(marks);
+
+        let result = marks >= 31 ? "PASS" : "FAIL";
+
+        total += marks;
+
+        if (result === "FAIL") {
+            failed = true;
+        }
+
+        output += `
+            <tr>
+                <td>${subjects[i]}</td>
+                <td>${marks}</td>
+                <td>${grade}</td>
+                <td class="${result === "PASS" ? "pass" : "fail"}">
+                    ${result}
+                </td>
+            </tr>
+        `;
+
+    }
+
+    let average = total / 6;
+    let percentage = (total / 600) * 100;
+
+    let finalResult = failed ? "FAIL" : "PASS";
+
+    output += `
+        </table>
+
+        <div class="summary">
+
+            <h3>Total Marks: ${total} / 600</h3>
+
+            <h3>Average Marks: ${average.toFixed(2)}</h3>
+
+            <h3>Percentage: ${percentage.toFixed(2)}%</h3>
+
+            <h2 class="${failed ? "fail" : "pass"}">
+                Final Result: ${finalResult}
+            </h2>
+
+        </div>
+    `;
+
+    document.getElementById("output").innerHTML = output;
+
+}
+
+</script>
+
+</body>
+</html>
